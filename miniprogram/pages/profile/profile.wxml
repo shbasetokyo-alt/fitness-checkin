@@ -1,0 +1,49 @@
+<view class="container">
+  <view class="card user-card">
+    <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+      <image wx:if="{{userInfo.avatarUrl}}" class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+      <view wx:else class="avatar-placeholder">
+        <text class="camera-icon">📷</text>
+      </view>
+    </button>
+    <view class="nickname-area">
+      <input class="nickname-input" type="nickname" placeholder="点击设置昵称" value="{{userInfo.nickName}}" bindinput="onNicknameTyping" bindblur="onNicknameInput" />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="profile-row" bindtap="onChangeGoal">
+      <text>每周目标</text>
+      <text class="value">{{goalDays}} 天 ›</text>
+    </view>
+    <view class="profile-row" bindtap="onAddWeight">
+      <text>体重记录</text>
+      <text class="value">{{latestWeight ? latestWeight + ' kg' : '点击记录'}} ›</text>
+    </view>
+    <view class="profile-row">
+      <text>连续打卡</text>
+      <text class="value">{{streakDays}} 天</text>
+    </view>
+    <view class="profile-row">
+      <text>累计打卡</text>
+      <text class="value">{{totalCheckins}} 次</text>
+    </view>
+    <view class="profile-row">
+      <text>累计运动</text>
+      <text class="value">{{totalMinutes}} 分钟</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="ach-title">成就徽章</view>
+    <view class="ach-grid">
+      <view wx:for="{{achievements}}" wx:key="name" class="ach-item {{item.unlocked ? 'unlocked' : 'locked'}}">
+        <view class="ach-icon">{{item.icon}}</view>
+        <view class="ach-name">{{item.name}}</view>
+        <view class="ach-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="tip-text">点击头像可更换微信头像，点击昵称可修改</view>
+</view>

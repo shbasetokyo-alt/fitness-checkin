@@ -1,0 +1,9 @@
+<view class="login-page">
+  <view class="login-logo">💪</view>
+  <view class="login-title">健身打卡</view>
+  <view class="login-desc">记录每一次汗水，见证更好的自己</view>
+
+  <button class="login-btn" bindtap="handleLogin" loading="{{loading}}">
+    微信一键登录
+  </button>
+</view>
