@@ -1,0 +1,95 @@
+<view class="container">
+  <view class="header-card">
+    <view class="date-text">{{today}}</view>
+    <view class="streak-display">
+      <view class="streak-number">{{streakDays}}</view>
+      <view class="streak-label">连续打卡天数</view>
+    </view>
+    <view class="stats-row">
+      <view class="stat-item">
+        <view class="stat-value">{{totalCheckins}}</view>
+        <view class="stat-label">总打卡</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{totalMinutes}}</view>
+        <view class="stat-label">总时长(分)</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card week-card">
+    <view class="week-header">
+      <text>本周打卡进度</text>
+      <text class="week-count">{{weekDaysDone}}/{{goalDays}} 天</text>
+    </view>
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{weekProgress}}%"></view>
+    </view>
+  </view>
+
+  <view wx:if="{{!showForm}}" class="btn-primary checkin-btn" bindtap="showCheckinForm">
+    {{hasCheckedIn ? '+ 继续添加运动' : '开始今日打卡'}}
+  </view>
+
+  <view wx:if="{{showForm}}" class="card form-card">
+    <view class="form-title">今日运动打卡</view>
+
+    <view class="form-label">运动类型</view>
+    <view class="type-grid">
+      <view
+        wx:for="{{exerciseTypes}}"
+        wx:key="value"
+        class="type-item {{selectedType === item.value ? 'active' : ''}}"
+        data-value="{{item.value}}"
+        bindtap="selectType"
+      >
+        <view class="type-icon">{{item.icon}}</view>
+        <view class="type-name">{{item.label}}</view>
+      </view>
+    </view>
+
+    <view class="form-label">运动时长：{{duration}} 分钟</view>
+    <slider value="{{duration}}" min="5" max="180" step="5" show-value activeColor="#4CAF50" bindchange="onDurationChange" />
+
+    <view class="form-label">运动强度</view>
+    <view class="intensity-row">
+      <view class="intensity-item {{intensity === 'low' ? 'active' : ''}}" data-value="low" bindtap="selectIntensity">轻松</view>
+      <view class="intensity-item {{intensity === 'medium' ? 'active' : ''}}" data-value="medium" bindtap="selectIntensity">适中</view>
+      <view class="intensity-item {{intensity === 'high' ? 'active' : ''}}" data-value="high" bindtap="selectIntensity">高强度</view>
+    </view>
+
+    <view wx:if="{{estimatedCal > 0}}" class="cal-hint">
+      预估消耗：约 {{estimatedCal}} 千卡
+    </view>
+
+    <view class="form-label">备注（可选）</view>
+    <input class="note-input" placeholder="记录一下今天的运动感受..." value="{{note}}" bindinput="onNoteInput" />
+
+    <view class="form-label">打卡照片（可选，最多3张）</view>
+    <view class="image-picker">
+      <view wx:for="{{images}}" wx:key="*this" class="picked-item">
+        <image class="picked-image" src="{{item}}" mode="aspectFill" data-index="{{index}}" bindtap="previewPicked"></image>
+        <view class="picked-remove" data-index="{{index}}" catchtap="removeImage">×</view>
+      </view>
+      <view wx:if="{{images.length < 3}}" class="image-add" bindtap="chooseImage">
+        <text class="image-add-icon">+</text>
+        <text class="image-add-text">照片</text>
+      </view>
+    </view>
+
+    <view class="form-btns">
+      <view class="btn-cancel" bindtap="cancelForm">取消</view>
+      <view class="btn-primary btn-submit" bindtap="submitCheckin">提交打卡</view>
+    </view>
+  </view>
+
+  <view wx:if="{{achievementPopup}}" class="ach-popup-mask" bindtap="closeAchievementPopup">
+    <view class="ach-popup" catchtap="">
+      <view class="ach-popup-title">恭喜解锁新成就</view>
+      <view class="ach-popup-icon">{{achievementPopup.icon}}</view>
+      <view class="ach-popup-name">{{achievementPopup.name}}</view>
+      <view class="ach-popup-desc">{{achievementPopup.desc}}</view>
+      <view class="btn-primary ach-popup-btn" bindtap="closeAchievementPopup">太棒了</view>
+    </view>
+  </view>
+</view>
