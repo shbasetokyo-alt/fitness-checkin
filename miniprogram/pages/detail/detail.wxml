@@ -1,0 +1,48 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="tip">加载中...</view>
+
+  <block wx:if="{{rec}}">
+    <view class="hero">
+      <view class="hero-icon">{{icon}}</view>
+      <view class="hero-type">{{typeLabel}}</view>
+      <view class="hero-date">{{rec.checkinDate}}</view>
+    </view>
+
+    <view class="card info-card">
+      <view class="info-row">
+        <text class="info-label">运动时长</text>
+        <text class="info-value">{{rec.duration}} 分钟</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">运动强度</text>
+        <text class="info-value">{{intensityLabel}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">消耗热量</text>
+        <text class="info-value highlight">{{rec.calories}} 千卡</text>
+      </view>
+    </view>
+
+    <view wx:if="{{rec.note}}" class="card">
+      <view class="card-title">备注</view>
+      <view class="note-text">{{rec.note}}</view>
+    </view>
+
+    <view wx:if="{{rec.images && rec.images.length}}" class="card">
+      <view class="card-title">照片</view>
+      <view class="img-grid">
+        <image
+          wx:for="{{rec.images}}"
+          wx:key="*this"
+          class="img-item"
+          src="{{item}}"
+          mode="aspectFill"
+          data-src="{{item}}"
+          bindtap="previewImage"
+        ></image>
+      </view>
+    </view>
+
+    <view class="btn-back" bindtap="goBack">返回记录</view>
+  </block>
+</view>
