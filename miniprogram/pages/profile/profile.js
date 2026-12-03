@@ -128,17 +128,22 @@ Page({
     })
   },
 
-  onChooseAvatar(e) {
-    const userId = wx.getStorageSync('userId')
-    const tempPath = e.detail.avatarUrl
-    const apply = (avatarUrl) => {
-      wx.getFileSystemManager().saveFile({
-        tempFilePath: tempPath,
-        success: (r) => this.pushUser(userId, { avatarUrl: r.savedFilePath }),
-        fail: () => this.pushUser(userId, { avatarUrl })
-      })
+  async onChooseAvatar(e) {
+    console.log('chooseAvatar 事件触发', e)
+    const avatarUrl = e.detail.avatarUrl
+    console.log('选择的 avatarUrl =', avatarUrl)
+    if (!avatarUrl) {
+      console.warn('avatarUrl 为空，终止')
+      return
     }
-    apply(tempPath)
+    await app.globalData.ready
+    const userId = wx.getStorageSync('userId') || app.globalData.userId
+    console.log('提交用 userId =', userId)
+    if (!userId) {
+      wx.showToast({ title: '用户未就绪，请重试', icon: 'none' })
+      return
+    }
+    this.pushUser(userId, { avatarUrl })
   },
 
   // 输入过程中实时同步到页面，避免输入框被旧值覆盖

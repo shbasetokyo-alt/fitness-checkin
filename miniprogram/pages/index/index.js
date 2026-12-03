@@ -164,7 +164,8 @@ Page({
       wx.showToast({ title: '请选择运动类型', icon: 'none' })
       return
     }
-    const userId = wx.getStorageSync('userId')
+    await app.globalData.ready
+    const userId = wx.getStorageSync('userId') || app.globalData.userId
     if (!userId) {
       wx.showToast({ title: '用户未就绪，请重试', icon: 'none' })
       return
