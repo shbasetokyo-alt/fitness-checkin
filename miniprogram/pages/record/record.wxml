@@ -1,0 +1,106 @@
+<view class="container">
+  <view class="page-title">我的打卡记录</view>
+
+  <view class="card calendar-card">
+    <view class="cal-header">
+      <view class="cal-arrow" bindtap="prevMonth">‹</view>
+      <view class="cal-title">{{calTitle}}</view>
+      <view class="cal-arrow" bindtap="nextMonth">›</view>
+    </view>
+    <view class="cal-week-row">
+      <view wx:for="{{weekHeaders}}" wx:key="*this" class="cal-week-head">{{item}}</view>
+    </view>
+    <view wx:for="{{calWeeks}}" wx:for-item="week" wx:key="index" class="cal-week-row">
+      <view
+        wx:for="{{week}}"
+        wx:for-item="cell"
+        wx:key="date"
+        class="cal-cell {{cell.inMonth ? '' : 'outside'}} {{cell.checked ? 'checked' : ''}} {{selectedDate === cell.date ? 'selected' : ''}}"
+        data-date="{{cell.date}}"
+        bindtap="tapDate"
+      >{{cell.day}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{selectedDate}}" class="filter-bar">
+    <text>{{selectedDate}} 的记录</text>
+    <text class="filter-clear" bindtap="clearFilter">查看全部 ×</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-text">加载中...</view>
+
+  <view wx:if="{{!loading && groupedList.length === 0}}" class="empty-text">
+    暂无打卡记录，快去首页完成第一次打卡吧！
+  </view>
+
+  <view wx:for="{{groupedList}}" wx:key="date" class="card day-card">
+    <view class="day-header">
+      <view class="day-date">{{item.date}}</view>
+      <view class="day-summary">{{item.items.length}}项运动 · {{item.totalMinutes}}分钟</view>
+    </view>
+    <view class="day-items">
+      <view wx:for="{{item.items}}" wx:for-item="exercise" wx:key="id" class="exercise-row" data-id="{{exercise.id}}" bindtap="onExerciseTap">
+        <view class="exercise-left">
+          <text class="exercise-type">{{exercise.typeLabel}}</text>
+          <text class="exercise-intensity">{{exercise.intensityLabel}}</text>
+        </view>
+        <view class="exercise-right">
+          <text class="exercise-duration">{{exercise.duration}}分钟</text>
+          <text wx:if="{{exercise.calories}}" class="exercise-cal">{{exercise.calories}}千卡</text>
+        </view>
+        <view wx:if="{{exercise.images && exercise.images.length}}" class="exercise-images">
+          <image
+            wx:for="{{exercise.images}}"
+            wx:for-item="img"
+            wx:key="*this"
+            class="exercise-image"
+            src="{{img}}"
+            mode="aspectFill"
+            data-src="{{img}}"
+            data-urls="{{exercise.images}}"
+            bindtap="previewExerciseImage"
+          ></image>
+        </view>
+        <view wx:if="{{exercise.note}}" class="exercise-note">{{exercise.note}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showEdit}}" class="edit-mask" bindtap="closeEdit">
+    <view class="edit-panel" catchtap="">
+      <view class="edit-title">编辑运动记录</view>
+
+      <view class="form-label">运动类型</view>
+      <view class="type-grid">
+        <view
+          wx:for="{{exerciseTypes}}"
+          wx:key="value"
+          class="type-item {{editForm.exerciseType === item.value ? 'active' : ''}}"
+          data-value="{{item.value}}"
+          bindtap="onEditType"
+        >
+          <view class="type-icon">{{item.icon}}</view>
+          <view class="type-name">{{item.label}}</view>
+        </view>
+      </view>
+
+      <view class="form-label">运动时长：{{editForm.duration}} 分钟</view>
+      <slider value="{{editForm.duration}}" min="5" max="180" step="5" show-value activeColor="#4CAF50" bindchange="onEditDuration" />
+
+      <view class="form-label">运动强度</view>
+      <view class="intensity-row">
+        <view class="intensity-item {{editForm.intensity === 'low' ? 'active' : ''}}" data-value="low" bindtap="onEditIntensity">轻松</view>
+        <view class="intensity-item {{editForm.intensity === 'medium' ? 'active' : ''}}" data-value="medium" bindtap="onEditIntensity">适中</view>
+        <view class="intensity-item {{editForm.intensity === 'high' ? 'active' : ''}}" data-value="high" bindtap="onEditIntensity">高强度</view>
+      </view>
+
+      <view class="form-label">备注（可选）</view>
+      <input class="note-input" placeholder="记录一下运动感受..." value="{{editForm.note}}" bindinput="onEditNote" />
+
+      <view class="form-btns">
+        <view class="btn-cancel" bindtap="closeEdit">取消</view>
+        <view class="btn-primary btn-submit" bindtap="saveEdit">保存</view>
+      </view>
+    </view>
+  </view>
+</view>
