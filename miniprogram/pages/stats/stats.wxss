@@ -1,0 +1,153 @@
+.page-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin: 20rpx 0 30rpx;
+}
+
+.period-tabs {
+  display: flex;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 8rpx;
+  margin-bottom: 20rpx;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.tab.active {
+  background: #4CAF50;
+  color: #fff;
+}
+
+.stats-grid {
+  display: flex;
+  justify-content: space-around;
+}
+
+.stats-cell {
+  text-align: center;
+}
+
+.stats-num {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #4CAF50;
+}
+
+.stats-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.dist-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.empty-dist {
+  text-align: center;
+  color: #999;
+  padding: 40rpx 0;
+  font-size: 26rpx;
+}
+
+.dist-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.dist-item:last-child {
+  border-bottom: none;
+}
+
+.dist-left {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.dist-icon {
+  font-size: 32rpx;
+}
+
+.dist-label {
+  font-size: 28rpx;
+}
+
+.dist-count {
+  font-size: 26rpx;
+  color: #888;
+}
+
+.weight-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.weight-row:last-child {
+  border-bottom: none;
+}
+
+.weight-date {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.weight-value {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #4CAF50;
+}
+
+.trend-chart {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.trend-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.trend-bar-wrap {
+  width: 40rpx;
+  height: 200rpx;
+  display: flex;
+  align-items: flex-end;
+}
+
+.trend-bar {
+  width: 100%;
+  background: linear-gradient(180deg, #66BB6A, #4CAF50);
+  border-radius: 8rpx 8rpx 0 0;
+}
+
+.trend-minutes {
+  font-size: 20rpx;
+  color: #666;
+  margin-top: 8rpx;
+}
+
+.trend-label {
+  font-size: 20rpx;
+  color: #999;
+  margin-top: 4rpx;
+}

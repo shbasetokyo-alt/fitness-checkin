@@ -1,0 +1,61 @@
+<view class="container">
+  <view class="page-title">数据统计</view>
+
+  <view class="period-tabs">
+    <view class="tab {{period === 'week' ? 'active' : ''}}" data-value="week" bindtap="switchPeriod">本周</view>
+    <view class="tab {{period === 'month' ? 'active' : ''}}" data-value="month" bindtap="switchPeriod">本月</view>
+  </view>
+
+  <view class="card">
+    <view class="stats-grid">
+      <view class="stats-cell">
+        <view class="stats-num">{{currentStats.totalCheckins || 0}}</view>
+        <view class="stats-label">打卡次数</view>
+      </view>
+      <view class="stats-cell">
+        <view class="stats-num">{{currentStats.totalMinutes || 0}}</view>
+        <view class="stats-label">运动分钟</view>
+      </view>
+      <view class="stats-cell">
+        <view class="stats-num">{{currentStats.totalCalories || 0}}</view>
+        <view class="stats-label">消耗千卡</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="dist-title">近7天运动时长（分钟）</view>
+    <view class="trend-chart">
+      <view wx:for="{{trend}}" wx:key="date" class="trend-col">
+        <view class="trend-bar-wrap">
+          <view class="trend-bar" style="height: {{trendMax > 0 ? (item.minutes / trendMax * 100) : 0}}%"></view>
+        </view>
+        <view class="trend-minutes">{{item.minutes}}</view>
+        <view class="trend-label">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="dist-title">运动类型分布</view>
+    <view wx:if="{{typeDist.length === 0}}" class="empty-dist">暂无数据，快去打卡吧</view>
+    <view wx:for="{{typeDist}}" wx:key="value" class="dist-item">
+      <view class="dist-left">
+        <text class="dist-icon">{{item.icon}}</text>
+        <text class="dist-label">{{item.label}}</text>
+      </view>
+      <view class="dist-right">
+        <text class="dist-count">{{item.count}}次 · {{item.minutes}}分钟</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="dist-title">最近体重</view>
+    <view wx:if="{{weightList.length === 0}}" class="empty-dist">暂无体重记录，可在"我的"中录入</view>
+    <view wx:for="{{weightList}}" wx:key="id" class="weight-row">
+      <text class="weight-date">{{item.date}}</text>
+      <text class="weight-value">{{item.weight}} kg</text>
+    </view>
+  </view>
+</view>
