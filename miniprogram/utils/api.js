@@ -2,7 +2,7 @@
 // 本地开发（微信开发者工具，需勾选“不校验合法域名、web-view…“）：http://127.0.0.1:8000
 // 真机调试：改为电脑局域网 IP，如 http://192.168.1.10:8000
 // 正式部署：改为已配置 request 合法域名的 https 地址
-const BASE_URL = 'http://10.36.133.136:8000'
+const BASE_URL = 'http://127.0.0.1:8000'
 
 function request(path, method, data) {
   return new Promise((resolve, reject) => {
